@@ -13,5 +13,17 @@ the notes of the version's GitHub Release.
 ### Added
 
 - First version of the Hitachi airCloud / Yutaki integration, created from the Gladys JavaScript template.
+- airCloud cloud client (sign-in, token refresh, units over the STOMP notification socket, control commands) and one Gladys device per unit: power, mode, target temperature, fan speed, room temperature.
+- Scene triggers `power_changed` and `mode_changed`, scene actions `set_power`, `set_temperature` and `refresh_units`, dashboard widget `units_overview`, `test_connection` action.
+- Manifest and documentation in English, French, German and Spanish; cover image.
+
+### Changed
+
+- Gladys SDK checked: already at the latest version (0.16.1).
+- Transport is cloud only.
+
+### Removed
+
+- The template's demo devices, weather driver, and their manifest entries, tests and documentation.
 
 [Unreleased]: https://github.com/gboulvin/gladys-hitachi-aircloud-yutaki/commits/main

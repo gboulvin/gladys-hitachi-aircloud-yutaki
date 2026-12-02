@@ -3,177 +3,475 @@
   "type": "device",
   "name": "Hitachi airCloud / Yutaki",
   "description": {
-    "en": "Climatisations et PAC Hitachi",
-    "fr": "Intégration Hitachi airCloud / Yutaki pour Gladys Assistant.",
-    "de": "Hitachi airCloud / Yutaki-Integration für Gladys Assistant.",
-    "es": "Integración de Hitachi airCloud / Yutaki para Gladys Assistant."
+    "en": "Control Hitachi air conditioners and heat pumps via airCloud",
+    "fr": "Pilotez climatisations et PAC Hitachi via le cloud airCloud",
+    "de": "Hitachi-Klimaanlagen und Wärmepumpen über airCloud steuern",
+    "es": "Controle aires y bombas de calor Hitachi con airCloud"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-hitachi-aircloud-yutaki:1.0.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-hitachi-aircloud-yutaki/main/cover.png",
   "categories": ["climate"],
-  "transports": ["local", "cloud"],
+  "transports": ["cloud"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
-      "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
       },
-      "links": [
-        {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
-        }
-      ]
+      "description": {
+        "en": "Sign in with the account of the Hitachi airCloud Home app. Your units are then found automatically.",
+        "fr": "Connectez-vous avec le compte de l'application Hitachi airCloud Home. Vos unités sont ensuite trouvées automatiquement.",
+        "de": "Melden Sie sich mit dem Konto der Hitachi airCloud Home App an. Ihre Geräte werden dann automatisch gefunden.",
+        "es": "Inicie sesión con la cuenta de la app Hitachi airCloud Home. Sus unidades se encontrarán automáticamente."
+      }
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
-      },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
+      "key": "email",
+      "type": "string",
       "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
-    },
-    {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+      "label": {
+        "en": "airCloud e-mail",
+        "fr": "E-mail airCloud",
+        "de": "airCloud-E-Mail",
+        "es": "Correo de airCloud"
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
+      "description": {
+        "en": "E-mail (or mobile number) of your airCloud Home account.",
+        "fr": "E-mail (ou numéro de mobile) de votre compte airCloud Home.",
+        "de": "E-Mail (oder Mobilnummer) Ihres airCloud-Home-Kontos.",
+        "es": "Correo (o móvil) de su cuenta airCloud Home."
+      },
+      "placeholder": {
+        "en": "name@example.com",
+        "fr": "nom@exemple.fr",
+        "de": "name@beispiel.de",
+        "es": "nombre@ejemplo.es"
+      }
     },
     {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
-      "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
+      "key": "password",
+      "type": "secret",
+      "required": true,
+      "label": {
+        "en": "Password",
+        "fr": "Mot de passe",
+        "de": "Passwort",
+        "es": "Contraseña"
+      },
+      "description": {
+        "en": "Password of your airCloud Home account.",
+        "fr": "Mot de passe de votre compte airCloud Home.",
+        "de": "Passwort Ihres airCloud-Home-Kontos.",
+        "es": "Contraseña de su cuenta airCloud Home."
+      }
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
-      "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
-      },
       "required": false,
       "default": 300,
       "min": 60,
-      "max": 3600
+      "max": 3600,
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
+      "description": {
+        "en": "How often the cloud is read, in seconds (one minute minimum).",
+        "fr": "Fréquence de lecture du cloud, en secondes (une minute minimum).",
+        "de": "Wie oft die Cloud gelesen wird, in Sekunden (mindestens eine Minute).",
+        "es": "Con qué frecuencia se lee la nube, en segundos (mínimo un minuto)."
+      }
     }
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
+      "key": "test_connection",
+      "label": {
+        "en": "Test the connection",
+        "fr": "Tester la connexion",
+        "de": "Verbindung testen",
+        "es": "Probar la conexión"
+      },
       "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "power_changed",
+      "label": {
+        "en": "Unit turned on or off",
+        "fr": "Unité allumée ou éteinte",
+        "de": "Gerät ein- oder ausgeschaltet",
+        "es": "Unidad encendida o apagada"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "A unit was turned on or off, for example from the remote or the airCloud app.",
+        "fr": "Une unité a été allumée ou éteinte, par exemple depuis la télécommande ou l'application airCloud.",
+        "de": "Ein Gerät wurde ein- oder ausgeschaltet, z. B. per Fernbedienung oder airCloud-App.",
+        "es": "Una unidad se encendió o apagó, por ejemplo con el mando o la app airCloud."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
+          "required": false,
+          "label": {
+            "en": "Unit",
+            "fr": "Unité",
+            "de": "Gerät",
+            "es": "Unidad"
+          }
         },
         {
-          "key": "target",
-          "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
+          "key": "state",
+          "type": "select",
+          "label": {
+            "en": "New state",
+            "fr": "Nouvel état",
+            "de": "Neuer Zustand",
+            "es": "Nuevo estado"
+          },
           "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
+            {
+              "value": "on",
+              "label": {
+                "en": "On",
+                "fr": "Allumée",
+                "de": "Ein",
+                "es": "Encendida"
+              }
+            },
+            {
+              "value": "off",
+              "label": {
+                "en": "Off",
+                "fr": "Éteinte",
+                "de": "Aus",
+                "es": "Apagada"
+              }
+            }
           ]
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "name",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "Unit name",
+            "fr": "Nom de l'unité",
+            "de": "Gerätename",
+            "es": "Nombre de la unidad"
+          }
+        },
+        {
+          "key": "state",
+          "type": "string",
+          "label": {
+            "en": "New state",
+            "fr": "Nouvel état",
+            "de": "Neuer Zustand",
+            "es": "Nuevo estado"
+          }
+        }
+      ]
+    },
+    {
+      "key": "mode_changed",
+      "label": {
+        "en": "Unit mode changed",
+        "fr": "Mode de l'unité modifié",
+        "de": "Modus des Geräts geändert",
+        "es": "Modo de la unidad cambiado"
+      },
+      "description": {
+        "en": "The operating mode of a unit changed (cooling, heating, dry, fan, auto).",
+        "fr": "Le mode de fonctionnement d'une unité a changé (froid, chauffage, sec, ventilation, auto).",
+        "de": "Der Betriebsmodus eines Geräts hat sich geändert (Kühlen, Heizen, Trocknen, Lüften, Auto).",
+        "es": "Cambió el modo de funcionamiento de una unidad (frío, calor, seco, ventilación, auto)."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "required": false,
+          "label": {
+            "en": "Unit",
+            "fr": "Unité",
+            "de": "Gerät",
+            "es": "Unidad"
+          }
+        },
+        {
+          "key": "mode",
+          "type": "multi_select",
+          "label": {
+            "en": "New mode",
+            "fr": "Nouveau mode",
+            "de": "Neuer Modus",
+            "es": "Nuevo modo"
+          },
+          "options": [
+            {
+              "value": "cooling",
+              "label": {
+                "en": "Cooling",
+                "fr": "Froid",
+                "de": "Kühlen",
+                "es": "Frío"
+              }
+            },
+            {
+              "value": "heating",
+              "label": {
+                "en": "Heating",
+                "fr": "Chauffage",
+                "de": "Heizen",
+                "es": "Calor"
+              }
+            },
+            {
+              "value": "dry",
+              "label": {
+                "en": "Dry",
+                "fr": "Sec",
+                "de": "Entfeuchten",
+                "es": "Seco"
+              }
+            },
+            {
+              "value": "fan",
+              "label": {
+                "en": "Fan",
+                "fr": "Ventilation",
+                "de": "Lüften",
+                "es": "Ventilación"
+              }
+            },
+            {
+              "value": "auto",
+              "label": {
+                "en": "Auto",
+                "fr": "Auto",
+                "de": "Automatik",
+                "es": "Automático"
+              }
+            }
+          ]
+        }
+      ],
+      "variables": [
+        {
+          "key": "name",
+          "type": "string",
+          "label": {
+            "en": "Unit name",
+            "fr": "Nom de l'unité",
+            "de": "Gerätename",
+            "es": "Nombre de la unidad"
+          }
+        },
+        {
+          "key": "mode",
+          "type": "string",
+          "label": {
+            "en": "New mode",
+            "fr": "Nouveau mode",
+            "de": "Neuer Modus",
+            "es": "Nuevo modo"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "set_power",
+      "label": {
+        "en": "Turn a unit on or off",
+        "fr": "Allumer ou éteindre une unité",
+        "de": "Gerät ein- oder ausschalten",
+        "es": "Encender o apagar una unidad"
       },
-      "timeout_seconds": 15,
+      "description": {
+        "en": "Turn an air conditioner or heat pump on or off.",
+        "fr": "Allume ou éteint une climatisation ou une pompe à chaleur.",
+        "de": "Schaltet eine Klimaanlage oder Wärmepumpe ein oder aus.",
+        "es": "Enciende o apaga un aire acondicionado o bomba de calor."
+      },
+      "timeout_seconds": 30,
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
+          "required": true,
+          "label": {
+            "en": "Unit",
+            "fr": "Unité",
+            "de": "Gerät",
+            "es": "Unidad"
+          }
+        },
+        {
+          "key": "power",
+          "type": "select",
+          "required": true,
+          "default": "on",
+          "label": {
+            "en": "Power",
+            "fr": "Alimentation",
+            "de": "Betrieb",
+            "es": "Encendido"
+          },
+          "options": [
+            {
+              "value": "on",
+              "label": {
+                "en": "On",
+                "fr": "Allumée",
+                "de": "Ein",
+                "es": "Encendida"
+              }
+            },
+            {
+              "value": "off",
+              "label": {
+                "en": "Off",
+                "fr": "Éteinte",
+                "de": "Aus",
+                "es": "Apagada"
+              }
+            }
+          ]
         }
       ],
       "outputs": [
         {
-          "key": "signalled",
-          "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "key": "power",
+          "type": "string",
+          "label": {
+            "en": "Applied state",
+            "fr": "État appliqué",
+            "de": "Angewendeter Zustand",
+            "es": "Estado aplicado"
+          }
+        }
+      ]
+    },
+    {
+      "key": "set_temperature",
+      "label": {
+        "en": "Set the target temperature",
+        "fr": "Régler la température cible",
+        "de": "Zieltemperatur einstellen",
+        "es": "Fijar la temperatura objetivo"
+      },
+      "description": {
+        "en": "Set the target temperature of a unit (16 to 30 °C).",
+        "fr": "Règle la température cible d'une unité (16 à 30 °C).",
+        "de": "Stellt die Zieltemperatur eines Geräts ein (16 bis 30 °C).",
+        "es": "Fija la temperatura objetivo de una unidad (16 a 30 °C)."
+      },
+      "timeout_seconds": 30,
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "required": true,
+          "label": {
+            "en": "Unit",
+            "fr": "Unité",
+            "de": "Gerät",
+            "es": "Unidad"
+          }
+        },
+        {
+          "key": "temperature",
+          "type": "number",
+          "required": true,
+          "default": 21,
+          "min": 16,
+          "max": 30,
+          "label": {
+            "en": "Temperature (°C)",
+            "fr": "Température (°C)",
+            "de": "Temperatur (°C)",
+            "es": "Temperatura (°C)"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "key": "temperature",
+          "type": "number",
+          "label": {
+            "en": "Applied temperature",
+            "fr": "Température appliquée",
+            "de": "Angewendete Temperatur",
+            "es": "Temperatura aplicada"
+          }
+        }
+      ]
+    },
+    {
+      "key": "refresh_units",
+      "label": {
+        "en": "Refresh the units",
+        "fr": "Actualiser les unités",
+        "de": "Geräte aktualisieren",
+        "es": "Actualizar las unidades"
+      },
+      "description": {
+        "en": "Read the current state of all units from the cloud.",
+        "fr": "Lit l'état actuel de toutes les unités depuis le cloud.",
+        "de": "Liest den aktuellen Zustand aller Geräte aus der Cloud.",
+        "es": "Lee el estado actual de todas las unidades desde la nube."
+      },
+      "timeout_seconds": 30,
+      "outputs": [
+        {
+          "key": "units",
+          "type": "number",
+          "label": {
+            "en": "Units found",
+            "fr": "Unités trouvées",
+            "de": "Gefundene Geräte",
+            "es": "Unidades encontradas"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "units_overview",
+      "label": {
+        "en": "Units overview",
+        "fr": "Vue des unités",
+        "de": "Geräteübersicht",
+        "es": "Resumen de unidades"
       },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "description": {
+        "en": "Room temperature, mode and target of each unit, with a refresh button.",
+        "fr": "Température, mode et consigne de chaque unité, avec un bouton actualiser.",
+        "de": "Raumtemperatur, Modus und Sollwert jedes Geräts mit Aktualisieren-Taste.",
+        "es": "Temperatura, modo y consigna de cada unidad, con botón de actualizar."
+      },
+      "icon": "wind",
+      "action_timeout_seconds": 30
     }
   ]
 }
