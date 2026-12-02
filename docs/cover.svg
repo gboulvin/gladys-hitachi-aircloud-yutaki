@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 534" width="800" height="534">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b2a5b"/>
+      <stop offset="1" stop-color="#d7263d"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="534" fill="url(#bg)"/>
+  <rect x="150" y="110" width="500" height="150" rx="26" fill="#ffffff"/>
+  <rect x="180" y="205" width="440" height="14" rx="7" fill="#c9d3e3"/>
+  <circle cx="215" cy="150" r="9" fill="#2bb673"/>
+  <g stroke="#5aa9ff" stroke-width="10" stroke-linecap="round" fill="none">
+    <path d="M250 300 q-20 30 0 60 q20 30 0 60"/>
+    <path d="M400 300 q-20 30 0 60 q20 30 0 60"/>
+    <path d="M550 300 q-20 30 0 60 q20 30 0 60"/>
+  </g>
+  <text x="400" y="480" font-family="Arial, Helvetica, sans-serif" font-size="52" font-weight="700" fill="#ffffff" text-anchor="middle">Hitachi airCloud / Yutaki</text>
+</svg>
