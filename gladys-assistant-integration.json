@@ -8,8 +8,8 @@
     "de": "Hitachi-Klimaanlagen und Wärmepumpen über airCloud steuern",
     "es": "Controle aires y bombas de calor Hitachi con airCloud"
   },
-  "version": "1.0.0",
-  "docker_image": "ghcr.io/gboulvin/gladys-hitachi-aircloud-yutaki:1.0.0",
+  "version": "1.1.0",
+  "docker_image": "ghcr.io/gboulvin/gladys-hitachi-aircloud-yutaki:1.1.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-hitachi-aircloud-yutaki/main/cover.png",
   "categories": ["climate"],
